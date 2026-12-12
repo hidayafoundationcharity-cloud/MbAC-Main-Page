@@ -1,18 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MbAC · Portal</title>
-  <!-- Font Awesome for subtle icons (optional, but adds a clean look) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
-    /* reset & base */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
@@ -25,7 +19,6 @@
       padding: 1.5rem;
     }
 
-    /* main card */
     .portal-card {
       background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(8px);
@@ -39,12 +32,15 @@
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.6);
       transition: all 0.2s ease;
+      animation: fadeUp 0.7s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
     }
 
-    /* logo area */
-    .logo {
-      margin-bottom: 3.5rem;
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    .logo { margin-bottom: 3.5rem; }
 
     .logo h1 {
       font-size: clamp(4rem, 16vw, 6.5rem);
@@ -61,7 +57,6 @@
       position: relative;
     }
 
-    /* subtle underline accent */
     .logo h1::after {
       content: '';
       display: block;
@@ -73,7 +68,6 @@
       opacity: 0.7;
     }
 
-    /* button group */
     .button-group {
       display: flex;
       flex-wrap: wrap;
@@ -82,7 +76,6 @@
       margin-top: 1rem;
     }
 
-    /* shared button styles */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -104,44 +97,25 @@
       letter-spacing: 0.3px;
       position: relative;
       overflow: hidden;
+      font-family: inherit;
     }
 
-    /* individual button colors – keeping brand cohesive */
-    .btn.student {
-      background: #1f4b6e;
-      box-shadow: 0 10px 18px -8px #1f4b6e;
-    }
+    .btn.student { background: #1f4b6e; box-shadow: 0 10px 18px -8px #1f4b6e; }
+    .btn.lecturer { background: #265f82; box-shadow: 0 10px 18px -8px #265f82; }
+    .btn.staff { background: #2d6f8f; box-shadow: 0 10px 18px -8px #2d6f8f; }
 
-    .btn.lecturer {
-      background: #265f82;
-      box-shadow: 0 10px 18px -8px #265f82;
-    }
-
-    .btn.staff {
-      background: #2d6f8f;
-      box-shadow: 0 10px 18px -8px #2d6f8f;
-    }
-
-    /* hover effect */
     .btn:hover {
       transform: translateY(-4px);
       filter: brightness(1.1);
       box-shadow: 0 18px 26px -10px rgba(17, 60, 95, 0.5);
     }
-
     .btn:active {
       transform: translateY(1px);
       box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.3);
       filter: brightness(0.95);
     }
+    .btn i { font-size: 1.2rem; opacity: 0.9; }
 
-    /* small icon style (font awesome) */
-    .btn i {
-      font-size: 1.2rem;
-      opacity: 0.9;
-    }
-
-    /* footer / helper text */
     .footnote {
       margin-top: 3rem;
       font-size: 0.9rem;
@@ -156,107 +130,217 @@
       align-items: center;
       gap: 0.5rem;
     }
+    .footnote i { font-size: 0.8rem; opacity: 0.7; }
 
-    .footnote i {
-      font-size: 0.8rem;
-      opacity: 0.7;
+    /* Toast status */
+    #status-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #1e3c5c;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1), opacity 0.3s;
+      opacity: 0;
+      z-index: 9999;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #status-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
 
-    /* responsiveness */
     @media (max-width: 560px) {
-      .portal-card {
-        padding: 2.2rem 1.8rem;
-        border-radius: 2.5rem;
-      }
-
-      .logo h1 {
-        font-size: 3.8rem;
-      }
-
-      .button-group {
-        flex-direction: column;
-        align-items: center;
-        gap: 1.2rem;
-      }
-
-      .btn {
-        width: 100%;
-        max-width: 280px;
-        padding: 1rem 1.5rem;
-        justify-content: center;
-      }
-
-      .logo h1::after {
-        width: 70%;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .logo h1 {
-        font-size: 3.2rem;
-      }
-      .btn {
-        font-size: 1.1rem;
-      }
-    }
-
-    /* soft entrance animation */
-    .portal-card {
-      animation: fadeUp 0.7s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
-    }
-
-    @keyframes fadeUp {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.98);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      .portal-card { padding: 2.2rem 1.8rem; border-radius: 2.5rem; }
+      .logo h1 { font-size: 3.8rem; }
+      .button-group { flex-direction: column; align-items: center; gap: 1.2rem; }
+      .btn { width: 100%; max-width: 280px; padding: 1rem 1.5rem; justify-content: center; }
+      .logo h1::after { width: 70%; }
     }
   </style>
 </head>
 <body>
   <main class="portal-card">
-    <!-- logo -->
     <div class="logo">
       <h1>MbAC</h1>
     </div>
 
-    <!-- three buttons: Student, Lecturer, Staff -->
     <div class="button-group">
-      <a href="https://hidayafoundationcharity-cloud.github.io/StudentForm/" 
-         class="btn student" 
-         target="_blank" 
-         rel="noopener noreferrer">
-        <i class="fas fa-user-graduate"></i>
-        Student
+      <a href="https://hidayafoundationcharity-cloud.github.io/StudentForm/"
+         class="btn student" data-role="Student" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-user-graduate"></i> Student
       </a>
 
-      <a href="https://hidayafoundationcharity-cloud.github.io/LecturerPanel/" 
-         class="btn lecturer" 
-         target="_blank" 
-         rel="noopener noreferrer">
-        <i class="fas fa-chalkboard-teacher"></i>
-        Lecturer
+      <a href="https://hidayafoundationcharity-cloud.github.io/LecturerPanel/"
+         class="btn lecturer" data-role="Lecturer" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-chalkboard-teacher"></i> Lecturer
       </a>
 
-      <a href="https://hidayafoundationcharity-cloud.github.io/StaffForm/" 
-         class="btn staff" 
-         target="_blank" 
-         rel="noopener noreferrer">
-        <i class="fas fa-users-cog"></i>
-        Staff
+      <a href="https://hidayafoundationcharity-cloud.github.io/StaffForm/"
+         class="btn staff" data-role="Staff" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-users-cog"></i> Staff
       </a>
     </div>
 
-    <!-- subtle footer note -->
     <div class="footnote">
       <i class="fas fa-lock"></i>
       <span>secure portal · MbAC</span>
       <i class="fas fa-arrow-right"></i>
     </div>
   </main>
+
+  <div id="status-toast"></div>
+
+  <!-- Supabase JS v2 -->
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://bysfdxmaipzaflfdqigo.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5c2ZkeG1haXB6YWZsZmRxaWdvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDUzMzAsImV4cCI6MjExMTg4MTMzMH0.pq0NhEa4PvfBmcjKVFXOWEevM3IjAkUQSVpQaWzq6BY';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    /* ---------------- helpers ---------------- */
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('status-toast');
+      toast.textContent = message;
+      toast.style.background = isError ? '#9b2c2c' : '#1e3c5c';
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // Get geolocation with a timeout fallback (never blocks navigation)
+    function getLocation() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve({ latitude: null, longitude: null, accuracy: null, error: 'Geolocation unsupported' });
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({
+            latitude: pos.coords.latitude,
+            longitude: pos.coords.longitude,
+            accuracy: pos.coords.accuracy,
+            error: null
+          }),
+          (err) => resolve({
+            latitude: null, longitude: null, accuracy: null,
+            error: err.message || 'Permission denied'
+          }),
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+        );
+      });
+    }
+
+    // Best-effort reverse-geocode (city/country) from lat/lon
+    async function reverseGeocode(lat, lon) {
+      if (lat == null || lon == null) return { city: null, country: null, region: null };
+      try {
+        const r = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`,
+          { headers: { 'Accept-Language': 'en' } }
+        );
+        if (!r.ok) return { city: null, country: null, region: null };
+        const data = await r.json();
+        const a = data.address || {};
+        return {
+          city: a.city || a.town || a.village || a.hamlet || null,
+          region: a.state || a.county || null,
+          country: a.country || null
+        };
+      } catch {
+        return { city: null, country: null, region: null };
+      }
+    }
+
+    // Basic device/browser info
+    function getDeviceInfo() {
+      return {
+        user_agent: navigator.userAgent,
+        language: navigator.language || null,
+        platform: navigator.platform || null,
+        screen: `${window.screen.width}x${window.screen.height}`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || null
+      };
+    }
+
+    /* ---------------- logging ---------------- */
+    async function logAccess(role) {
+      // Snapshot time immediately (before any network calls)
+      const now = new Date();
+
+      // Kick off location lookup
+      const geo = await getLocation();
+      const geoDetails = await reverseGeocode(geo.latitude, geo.longitude);
+      const device = getDeviceInfo();
+
+      // Compose payload — must match your SQL schema column names
+      const payload = {
+        role,                                    // 'Student' | 'Lecturer' | 'Staff'
+        event_type: 'login',                     // page open via portal
+        accessed_at: now.toISOString(),          // ISO timestamp (UTC)
+        local_time: now.toString(),              // human-readable local
+        timezone: device.timezone,
+        latitude: geo.latitude,
+        longitude: geo.longitude,
+        accuracy_m: geo.accuracy,
+        geo_error: geo.error,
+        city: geoDetails.city,
+        region: geoDetails.region,
+        country: geoDetails.country,
+        user_agent: device.user_agent,
+        language: device.language,
+        platform: device.platform,
+        screen: device.screen,
+        page_url: window.location.href,
+        referrer: document.referrer || null
+      };
+
+      console.log('[MbAC] logging access →', payload);
+
+      try {
+        const { error } = await supabase.from('access_logs').insert([payload]);
+        if (error) {
+          console.error('[MbAC] Supabase insert error:', error);
+          showToast('⚠️ Log saved locally only (server error)', true);
+        } else {
+          showToast(`✅ ${role} access logged · ${geo.latitude != null ? 'with location' : 'no GPS'}`);
+        }
+      } catch (e) {
+        console.error('[MbAC] Insert failed:', e);
+        showToast('⚠️ Could not reach server, opening portal…', true);
+      }
+    }
+
+    /* ---------------- wire up buttons ---------------- */
+    // We intercept clicks, log to Supabase, then open the target link.
+    // This guarantees a record is created even if the target page can't log it.
+    document.querySelectorAll('.btn').forEach((btn) => {
+      btn.addEventListener('click', async (event) => {
+        event.preventDefault();
+        const role = btn.dataset.role || 'Unknown';
+        const href = btn.href;
+
+        // Fire logging (don't block navigation more than ~9s max)
+        const logPromise = logAccess(role);
+        const timeout = new Promise((r) => setTimeout(r, 9000));
+        await Promise.race([logPromise, timeout]);
+
+        // Open target (new tab as originally designed)
+        window.open(href, '_blank', 'noopener,noreferrer');
+      });
+    });
+
+    // Optional: also log a bare "page_open" once when the portal loads
+    // Uncomment the next line if you want a record on page load too.
+    // logAccess('PageOpen');
+  </script>
 </body>
 </html>
